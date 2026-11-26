@@ -88,3 +88,8 @@ npm run audit
 `npm run check:ssg` replaces the React Router smoke test the Vite build used.
 `next start` does not exist with `output: 'export'`, so the browser checks run
 against `npm run serve` or `npm run dev`.
+
+**Stop `npm run serve` before `npm run build` on Windows.** The server holds
+files open in `out/`, and Next's cleanup step fails with a bare `exitCode: 1`
+when it cannot delete them. The build then leaves the previous export in place,
+so the checks pass against stale output. Stop the server, build, then restart.

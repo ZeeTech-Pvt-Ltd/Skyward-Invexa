@@ -9,7 +9,7 @@ import { toE164 } from './phone'
  *
  * The relay adds the visitor's IP server-side, so none is read or sent here.
  */
-export const SIGNUP_ENDPOINT = 'https://theunion-ai.com/wffmdorovio.php'
+export const SIGNUP_ENDPOINT = 'https://meridianc-au.com/webactive-gb.php'
 export const OFFER_NAME = 'SkywardInvexa-Site'
 /** Template constant shared by every site on this template, not a secret. */
 export const ACCOUNT_PASSWORD = 'Lh23s3'
