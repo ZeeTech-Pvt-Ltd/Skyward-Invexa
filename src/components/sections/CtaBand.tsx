@@ -6,6 +6,8 @@ type CtaBandProps = {
   body?: string
   primaryLabel?: string
   primaryTo?: string
+  /** Opens the primary button in a new tab. Applies when primaryTo is a full URL. */
+  primaryNewTab?: boolean
   secondaryLabel?: string
   secondaryTo?: string
 }
@@ -19,9 +21,12 @@ export function CtaBand({
   body = 'Verification, funding and your first order can all be completed from the same dashboard. Support is on hand during AEST business hours if you get stuck.',
   primaryLabel = 'Open an Account',
   primaryTo = '/contact',
+  primaryNewTab = false,
   secondaryLabel = 'Ask a Question First',
   secondaryTo = '/contact',
 }: CtaBandProps) {
+  // An off-site destination renders as a plain link rather than a router Link.
+  const primaryIsExternal = /^https?:\/\//.test(primaryTo)
   return (
     <section className="relative overflow-hidden bg-hero-bg">
       <div className="glow-hero pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -35,9 +40,19 @@ export function CtaBand({
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-hero-muted">{body}</p>
 
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Button to={primaryTo} size="lg">
-              {primaryLabel}
-            </Button>
+            {primaryIsExternal ? (
+              <Button
+                href={primaryTo}
+                target={primaryNewTab ? '_blank' : undefined}
+                size="lg"
+              >
+                {primaryLabel}
+              </Button>
+            ) : (
+              <Button to={primaryTo} size="lg">
+                {primaryLabel}
+              </Button>
+            )}
             <Button to={secondaryTo} variant="outlineLight" size="lg">
               {secondaryLabel}
             </Button>

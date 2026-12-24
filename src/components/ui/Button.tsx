@@ -11,6 +11,10 @@ type ButtonProps = {
   to?: string
   /** External URL or mailto. Renders an <a>. */
   href?: string
+  /** Where an external link opens, e.g. "_blank". */
+  target?: string
+  /** Overrides the default rel. A "_blank" link gets noopener noreferrer. */
+  rel?: string
   onClick?: () => void
   type?: 'button' | 'submit'
   variant?: Variant
@@ -42,6 +46,8 @@ export function Button({
   children,
   to,
   href,
+  target,
+  rel,
   onClick,
   type = 'button',
   variant = 'primary',
@@ -62,7 +68,13 @@ export function Button({
 
   if (href && !disabled) {
     return (
-      <a href={href} className={classes} onClick={onClick}>
+      <a
+        href={href}
+        className={classes}
+        onClick={onClick}
+        target={target}
+        rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
+      >
         {children}
       </a>
     )

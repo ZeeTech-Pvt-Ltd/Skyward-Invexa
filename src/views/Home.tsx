@@ -179,6 +179,8 @@ export default function Home() {
       <CtaBand
         title="Start Trading in Minutes"
         body="Join Australians using AI to make smarter trading decisions. Registration is free and takes under 2 minutes."
+        primaryTo="https://vectorai360.com/"
+        primaryNewTab
       />
     </>
   )
