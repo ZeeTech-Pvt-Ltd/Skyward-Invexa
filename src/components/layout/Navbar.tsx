@@ -186,7 +186,12 @@ export function Navbar() {
       </Container>
 
       {isOpen ? (
-        <div id="mobile-nav" className="border-t border-ink-700 bg-ink-950 lg:hidden">
+        // The drawer scrolls inside itself. The page behind it is locked, so
+        // without this the lower links are cut off on a short viewport.
+        <div
+          id="mobile-nav"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-ink-700 bg-ink-950 lg:hidden"
+        >
           <Container className="py-6">
             <nav aria-label="Primary mobile">
               <ul className="flex flex-col gap-1">

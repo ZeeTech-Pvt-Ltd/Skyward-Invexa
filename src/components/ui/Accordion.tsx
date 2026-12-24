@@ -63,7 +63,7 @@ export function Accordion({ items, defaultOpen = null, idPrefix, className }: Ac
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left transition-colors hover:bg-ink-800/60 sm:px-6"
               >
-                <span className="font-display text-base font-medium text-heading sm:text-lg">
+                <span className="font-display text-base font-medium text-heading [@media(max-width:320px)]:text-sm sm:text-lg">
                   {item.question}
                 </span>
                 <Icon

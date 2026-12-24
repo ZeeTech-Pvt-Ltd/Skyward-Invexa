@@ -27,7 +27,7 @@ export const riskManagementTools: MarketingPage = {
       'One-click kill switch',
       'Position sizing done for you',
     ],
-    cta: 'Start Trading with Built-In Protection',
+    cta: 'Start Trading Safely',
     visual: 'sparks',
   },
   sections: [
