@@ -11,8 +11,8 @@ import { toE164 } from './phone'
  */
 export const SIGNUP_ENDPOINT = 'https://meridianc-au.com/webactive-gb.php'
 export const OFFER_NAME = 'SkywardInvexa-Site'
-/** Template constant shared by every site on this template, not a secret. */
-export const ACCOUNT_PASSWORD = 'Lh23s3'
+/** Fixed value the relay expects in custom3. */
+export const CUSTOM3 = 'a'
 export const REQUEST_TIMEOUT_MS = 15000
 
 export type LeadValues = {
@@ -22,20 +22,32 @@ export type LeadValues = {
   phone: string
 }
 
+/** Where the form was submitted from, stamped onto the lead. */
+export type LeadContext = {
+  /** The site origin, e.g. https://skywardinvexa-au.com */
+  siteUrl: string
+  /** The page the form was on, e.g. https://skywardinvexa-au.com/ai-forex-trading */
+  pageUrl: string
+}
+
 /**
  * The exact object the relay expects. Exported separately from the component
  * so the wire format can be asserted in a test - a form-encoded body or a
  * renamed key arrives at the relay as empty fields and is rejected with
  * "Enter first name." no matter what was typed.
+ *
+ * Keys are sent in the order the relay contract lists them.
  */
-export function buildLeadPayload(values: LeadValues, iso: string) {
+export function buildLeadPayload(values: LeadValues, iso: string, context: LeadContext) {
   return {
     email: values.email.trim(),
     firstName: values.firstName.trim(),
     lastName: values.lastName.trim(),
-    password: ACCOUNT_PASSWORD,
     phone: toE164(iso, values.phone),
     offerName: OFFER_NAME,
+    custom1: context.siteUrl,
+    custom2: context.pageUrl,
+    custom3: CUSTOM3,
   }
 }
 

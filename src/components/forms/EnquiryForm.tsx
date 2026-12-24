@@ -213,7 +213,12 @@ export function EnquiryForm({ className }: { className?: string }) {
       const response = await fetch(SIGNUP_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(buildLeadPayload(values, country)),
+        body: JSON.stringify(
+          buildLeadPayload(values, country, {
+            siteUrl: window.location.origin,
+            pageUrl: `${window.location.origin}${window.location.pathname}`,
+          }),
+        ),
         signal: controller.signal,
       })
 

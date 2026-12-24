@@ -89,6 +89,13 @@ const NOT_A_REQUEST = new Set(['https://schema.org', 'https://www.w3.org'])
 
 const seen = new Set()
 
+/**
+ * Comments mention URLs as examples ("the site origin, e.g. https://..."),
+ * and those are never requested. Strip them before reading the source.
+ */
+const stripComments = (text) =>
+  text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+
 for (const source of STATIC_SOURCES) {
   let text
   try {
@@ -99,7 +106,7 @@ for (const source of STATIC_SOURCES) {
     continue
   }
 
-  const urls = [...text.matchAll(/https:\/\/[^\s'"`)<]+/g)].map((m) => m[0])
+  const urls = [...stripComments(text).matchAll(/https:\/\/[^\s'"`)<]+/g)].map((m) => m[0])
   if (urls.length === 0) {
     failures += 1
     console.log(`  FAIL  ${source.label}: no URL found in ${source.file}`)
