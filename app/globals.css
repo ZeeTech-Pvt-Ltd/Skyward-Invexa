@@ -10,8 +10,9 @@
      Soft White   #F5F7FA   page background and hero text
      Cool Gray    #9AA3A8   dividers, icons, decorative marks
 
-   One addition: --color-ink-400 (#67707A), the Cool Gray darkened just
-   enough to carry small text. #9AA3A8 reaches only 2.6:1 on Soft White,
+   One addition: --color-ink-400 (#626B74), the Cool Gray darkened just
+   enough to carry small text at 4.5:1 or better on both the page (#F5F7FA)
+   and the raised bands (#EEF2F6). #9AA3A8 reaches only 2.6:1 on Soft White,
    which fails WCAG AA for text, so it is kept for the non-text roles it is
    good at and text uses its darker sibling instead. Delete that one line and
    point the text-ink-400 usages back at text-ink-500 to use the Cool Gray
@@ -31,7 +32,7 @@
   /* Cool Gray, exactly as briefed. Non-text roles only. */
   --color-ink-500: #9aa3a8;
   /* Cool Gray darkened for small text — see the note at the top. */
-  --color-ink-400: #67707a;
+  --color-ink-400: #626b74;
   /* Body copy. */
   --color-ink-300: #2c3a42;
 

@@ -7,9 +7,16 @@ import { cn } from '@/lib/cn'
 /**
  * Live digital-asset prices.
  *
- * Source: Binance's public market-data API — no key, no account, CORS-enabled,
- * and free for anyone to use. Prices are real; nothing here is simulated. If
- * the request fails the ticker renders nothing rather than inventing figures.
+ * Source: Binance's public market-data endpoint — no key, no account,
+ * CORS-enabled, and free for anyone to use. Prices are real; nothing here is
+ * simulated. If the request fails the ticker renders nothing rather than
+ * inventing figures.
+ *
+ * The host is data-api.binance.vision rather than api.binance.com: the main
+ * API answers in some regions without an Access-Control-Allow-Origin header,
+ * which made the fetch fail with a CORS error in the browser console (and cost
+ * the page its Best Practices score). The public market-data host returns the
+ * same payload with CORS open everywhere.
  *
  * Only digital assets are shown: there is no equivalent free public feed for
  * ASX-listed equities, so claiming one would be dishonest.
@@ -25,7 +32,7 @@ const SYMBOLS = [
   'DOGEUSDT',
 ] as const
 
-const ENDPOINT = `https://api.binance.com/api/v3/ticker/24hr?symbols=${encodeURIComponent(
+const ENDPOINT = `https://data-api.binance.vision/api/v3/ticker/24hr?symbols=${encodeURIComponent(
   JSON.stringify(SYMBOLS),
 )}`
 

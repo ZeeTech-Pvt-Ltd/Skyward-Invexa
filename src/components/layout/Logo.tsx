@@ -54,10 +54,10 @@ export function Logo({ className, inverted = false }: LogoProps) {
           inverted ? 'text-hero-fg' : 'text-heading',
         )}
       >
-        Skyward
+        Skyward{' '}
         <span
           className={cn(
-            'ml-1 transition-colors',
+            'transition-colors',
             inverted
               ? 'text-brand-300 group-hover:text-brand-200'
               : 'text-brand-600 group-hover:text-brand-500',

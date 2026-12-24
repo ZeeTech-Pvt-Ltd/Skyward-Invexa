@@ -284,13 +284,14 @@ function BlockBody({ block }: { block: Block }) {
           <SectionHeading eyebrow={block.eyebrow} title={block.heading} lead={block.intro} />
           <dl className="mt-10 grid gap-px overflow-hidden rounded-card border border-ink-700 bg-ink-700 sm:grid-cols-3">
             {block.items.map((item) => (
-              <div key={item.label} className="bg-ink-850 p-6">
-                <dd className="font-display text-3xl leading-none font-semibold text-brand-700 sm:text-4xl">
+              <div key={item.label} className="flex flex-col bg-ink-850 p-6">
+                {/* <dt> must come before <dd>; the figure is shown first by order. */}
+                <dt className="order-2 mt-3 text-sm leading-relaxed text-ink-300">{item.label}</dt>
+                <dd className="order-1 font-display text-3xl leading-none font-semibold text-brand-700 sm:text-4xl">
                   {item.value}
                 </dd>
-                <dt className="mt-3 text-sm leading-relaxed text-ink-300">{item.label}</dt>
                 {item.source ? (
-                  <p className="mt-2 text-xs text-ink-400">{item.source}</p>
+                  <p className="order-3 mt-2 text-xs text-ink-400">{item.source}</p>
                 ) : null}
               </div>
             ))}

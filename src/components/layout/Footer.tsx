@@ -27,27 +27,27 @@ export function Footer() {
               {site.description}
             </p>
 
+            {/* A <div> directly under a <dl> may contain only <dt> and <dd>,
+                so the icon lives inside the <dd> rather than beside it. */}
             <dl className="mt-6 space-y-3 text-sm">
               <div className="flex items-start gap-3">
-                <Icon name="mail" className="mt-0.5 size-4 shrink-0 text-brand-300" />
-                <div>
-                  <dt className="sr-only">Support email</dt>
-                  <dd>
-                    <a
-                      href={`mailto:${site.emails.support}`}
-                      className="text-hero-fg transition-colors hover:text-brand-300"
-                    >
-                      {site.emails.support}
-                    </a>
-                  </dd>
-                </div>
+                <dt className="sr-only">Support email</dt>
+                <dd className="flex items-start gap-3">
+                  <Icon name="mail" className="mt-0.5 size-4 shrink-0 text-brand-300" />
+                  <a
+                    href={`mailto:${site.emails.support}`}
+                    className="text-hero-fg transition-colors hover:text-brand-300"
+                  >
+                    {site.emails.support}
+                  </a>
+                </dd>
               </div>
               <div className="flex items-start gap-3">
-                <Icon name="clock" className="mt-0.5 size-4 shrink-0 text-brand-300" />
-                <div>
-                  <dt className="sr-only">Support hours</dt>
-                  <dd className="text-hero-muted">{site.supportHours}</dd>
-                </div>
+                <dt className="sr-only">Support hours</dt>
+                <dd className="flex items-start gap-3">
+                  <Icon name="clock" className="mt-0.5 size-4 shrink-0 text-brand-300" />
+                  <span className="text-hero-muted">{site.supportHours}</span>
+                </dd>
               </div>
             </dl>
           </div>
