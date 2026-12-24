@@ -1,6 +1,7 @@
 import type { FaqItem } from '@/data/content'
 import { faqs as siteFaqs } from '@/data/content'
 import { Icon } from '@/components/ui/Icon'
+import { cn } from '@/lib/cn'
 
 /**
  * The FAQ hero panel: a question mark carrying the count, over a short index
@@ -10,7 +11,14 @@ import { Icon } from '@/components/ui/Icon'
  * Takes the questions it indexes, because every marketing page carries its own
  * set; it falls back to the home page's list when none is passed.
  */
-export function QuestionIndexPanel({ items }: { items?: FaqItem[] }) {
+export function QuestionIndexPanel({
+  items,
+  compact = false,
+}: {
+  items?: FaqItem[]
+  /** Smaller count line, for the hero slot on the landing pages. */
+  compact?: boolean
+}) {
   const list = items?.length ? items : siteFaqs
   const shown = list.slice(0, 3)
 
@@ -24,7 +32,12 @@ export function QuestionIndexPanel({ items }: { items?: FaqItem[] }) {
           ?
         </span>
         <div className="min-w-0">
-          <p className="font-display text-2xl leading-none font-semibold text-hero-fg">
+          <p
+            className={cn(
+              'font-display leading-none font-semibold text-hero-fg',
+              compact ? 'text-base' : 'text-2xl',
+            )}
+          >
             {list.length} Questions
           </p>
           <p className="mt-2 text-sm leading-snug text-hero-muted">

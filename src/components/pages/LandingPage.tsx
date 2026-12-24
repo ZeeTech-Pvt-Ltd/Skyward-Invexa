@@ -41,7 +41,7 @@ const VISUALS: Record<VisualKey, ReactNode> = {
   terminal: <TerminalDark />,
   showcase: <HeroShowcase />,
   support: <SupportHoursPanel />,
-  questions: <QuestionIndexPanel />,
+  questions: <QuestionIndexPanel compact />,
   candlesLight: (
     <div className="rounded-2xl border border-hero-border bg-hero-surface p-3">
       <CandlestickChart seed={42} count={44} start={84283} surface="dark" />

@@ -24,7 +24,7 @@ export const aiTradingForBeginners: MarketingPage = {
       'Signal mode, so you approve every trade',
       'An account manager to guide the first weeks',
     ],
-    cta: 'Start Free: Register in 2 Minutes',
+    cta: 'Start Free Today',
     visual: 'sparks',
   },
   sections: [

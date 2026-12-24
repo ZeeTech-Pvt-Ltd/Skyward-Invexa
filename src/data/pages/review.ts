@@ -27,7 +27,7 @@ export const review: MarketingPage = {
       'How to check any broker on the ASIC Professional Register',
       'How to spot fake sites and impersonators',
     ],
-    cta: 'Register Free with Skyward Invexa',
+    cta: 'Register Free',
     visual: 'questions',
   },
   sections: [
